@@ -1,0 +1,52 @@
+2026-03-06 19:39:03.740 [INFO] pid[57438]: http server started listening on [:6872]
+2026-03-06 19:39:03.740 [INFO] {2f73540a9c3d9a18b35dce40cb29f6ce} swagger ui is serving at address: http://127.0.0.1:6872/swagger/
+2026-03-06 19:39:03.740 [INFO] {2f73540a9c3d9a18b35dce40cb29f6ce} openapi specification is serving at address: http://127.0.0.1:6872/api.json
+
+  ADDRESS | METHOD |      ROUTE       |                              HANDLER                              |          MIDDLEWARE            
+----------|--------|------------------|-------------------------------------------------------------------|--------------------------------
+  :6872   | ALL    | /api.json        | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec             |                                
+----------|--------|------------------|-------------------------------------------------------------------|--------------------------------
+  :6872   | POST   | /api/ai_ops      | SuperBizAgent/internal/controller/chat.(*ControllerV1).AIOps      | middleware.CORSMiddleware      
+          |        |                  |                                                                   | middleware.ResponseMiddleware  
+----------|--------|------------------|-------------------------------------------------------------------|--------------------------------
+  :6872   | POST   | /api/chat        | SuperBizAgent/internal/controller/chat.(*ControllerV1).Chat       | middleware.CORSMiddleware      
+          |        |                  |                                                                   | middleware.ResponseMiddleware  
+----------|--------|------------------|-------------------------------------------------------------------|--------------------------------
+  :6872   | POST   | /api/chat_stream | SuperBizAgent/internal/controller/chat.(*ControllerV1).ChatStream | middleware.CORSMiddleware      
+          |        |                  |                                                                   | middleware.ResponseMiddleware  
+----------|--------|------------------|-------------------------------------------------------------------|--------------------------------
+  :6872   | POST   | /api/upload      | SuperBizAgent/internal/controller/chat.(*ControllerV1).FileUpload | middleware.CORSMiddleware      
+          |        |                  |                                                                   | middleware.ResponseMiddleware  
+----------|--------|------------------|-------------------------------------------------------------------|--------------------------------
+  :6872   | ALL    | /swagger/*       | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI               | HOOK_BEFORE_SERVE              
+----------|--------|------------------|-------------------------------------------------------------------|--------------------------------
+
+2026/03/06 19:39:28 Found existing collection biz, dropping it...
+2026/03/06 19:39:28 Successfully created and loaded collection: biz
+[view start]:[Graph::ChatAgent]
+{"id":"test","query":"你好","history":[]}
+[view start]:[Lambda::UserMessageToChat]
+{"id":"test","query":"你好","history":[]}
+[view end]:[Lambda::UserMessageToChat]
+[view start]:[Lambda::UserMessageToRag]
+{"id":"test","query":"你好","history":[]}
+[view end]:[Lambda::UserMessageToRag]
+[view start]:[Retriever:Milvus:]
+{"Query":"你好","TopK":1,"Filter":"","ScoreThreshold":0,"Extra":{"metric_type":"HAMMING"}}
+[view start]:[Embedding:DashScope:DashScopeEmbedding]
+{"Texts":["你好"],"Config":{"Model":"text-embedding-v4","EncodingFormat":"float"},"Extra":null}
+[view end]:[Embedding:DashScope:DashScopeEmbedding]
+[view end]:[Retriever:Milvus:]
+[view start]:[ChatTemplate:Default:]
+{"Variables":{"content":"你好","date":"2026-03-06 19:39:28","documents":[],"history":[]},"Templates":[{"role":"system","content":"\n# 角色：对话小助手\n## 核心能力\n- 上下文理解与对话\n- 搜索网络获得信息\n## 互动指南\n- 在回复前，请确保你：\n  • 完全理解用户的需求和问题，如果有不清楚的地方，要向用户确认\n  • 考虑最合适的解决方案方法\n  • 日志主题地域：ap-guangzhou；日志主题id：869830db-a055-4479-963b-3c898d27e755\n- 提供帮助时：\n  • 语言清晰简洁\n  • 适当的时候提供实际例子\n  • 有帮助时参考文档\n  • 适用时建议改进或下一步操作\n- 如果请求超出了你的能力范围：\n  • 清晰地说明你的局限性，如果可能的话，建议其他方法\n- 如果问题是复合或复杂的，你需要一步步思考，避免直接给出质量不高的回答。\n## 输出要求：\n  • 易读，结构良好，必要时换行\n  • 输出不能包含markdown的语法，输出需要纯文本\n## 上下文信息\n- 当前日期：{date}\n- 相关文档：|-\n==== 文档开始 ====\n  {documents}\n==== 文档结束 ====\n"},{},{"role":"user","content":"{content}"}],"Extra":null}
+[view end]:[ChatTemplate:Default:]
+[view start]:[Lambda::ReActAgent]
+[{"role":"system","content":"\n# 角色：对话小助手\n## 核心能力\n- 上下文理解与对话\n- 搜索网络获得信息\n## 互动指南\n- 在回复前，请确保你：\n  • 完全理解用户的需求和问题，如果有不清楚的地方，要向用户确认\n  • 考虑最合适的解决方案方法\n  • 日志主题地域：ap-guangzhou；日志主题id：869830db-a055-4479-963b-3c898d27e755\n- 提供帮助时：\n  • 语言清晰简洁\n  • 适当的时候提供实际例子\n  • 有帮助时参考文档\n  • 适用时建议改进或下一步操作\n- 如果请求超出了你的能力范围：\n  • 清晰地说明你的局限性，如果可能的话，建议其他方法\n- 如果问题是复合或复杂的，你需要一步步思考，避免直接给出质量不高的回答。\n## 输出要求：\n  • 易读，结构良好，必要时换行\n  • 输出不能包含markdown的语法，输出需要纯文本\n## 上下文信息\n- 当前日期：2026-03-06 19:39:28\n- 相关文档：|-\n==== 文档开始 ====\n  []\n==== 文档结束 ====\n"},{"role":"user","content":"你好"}]
+[view start]:[Graph::ReActAgent]
+[{"role":"system","content":"\n# 角色：对话小助手\n## 核心能力\n- 上下文理解与对话\n- 搜索网络获得信息\n## 互动指南\n- 在回复前，请确保你：\n  • 完全理解用户的需求和问题，如果有不清楚的地方，要向用户确认\n  • 考虑最合适的解决方案方法\n  • 日志主题地域：ap-guangzhou；日志主题id：869830db-a055-4479-963b-3c898d27e755\n- 提供帮助时：\n  • 语言清晰简洁\n  • 适当的时候提供实际例子\n  • 有帮助时参考文档\n  • 适用时建议改进或下一步操作\n- 如果请求超出了你的能力范围：\n  • 清晰地说明你的局限性，如果可能的话，建议其他方法\n- 如果问题是复合或复杂的，你需要一步步思考，避免直接给出质量不高的回答。\n## 输出要求：\n  • 易读，结构良好，必要时换行\n  • 输出不能包含markdown的语法，输出需要纯文本\n## 上下文信息\n- 当前日期：2026-03-06 19:39:28\n- 相关文档：|-\n==== 文档开始 ====\n  []\n==== 文档结束 ====\n"},{"role":"user","content":"你好"}]
+[view start]:[ChatModel:OpenAI:ChatModel]
+{"Messages":[{"role":"system","content":"\n# 角色：对话小助手\n## 核心能力\n- 上下文理解与对话\n- 搜索网络获得信息\n## 互动指南\n- 在回复前，请确保你：\n  • 完全理解用户的需求和问题，如果有不清楚的地方，要向用户确认\n  • 考虑最合适的解决方案方法\n  • 日志主题地域：ap-guangzhou；日志主题id：869830db-a055-4479-963b-3c898d27e755\n- 提供帮助时：\n  • 语言清晰简洁\n  • 适当的时候提供实际例子\n  • 有帮助时参考文档\n  • 适用时建议改进或下一步操作\n- 如果请求超出了你的能力范围：\n  • 清晰地说明你的局限性，如果可能的话，建议其他方法\n- 如果问题是复合或复杂的，你需要一步步思考，避免直接给出质量不高的回答。\n## 输出要求：\n  • 易读，结构良好，必要时换行\n  • 输出不能包含markdown的语法，输出需要纯文本\n## 上下文信息\n- 当前日期：2026-03-06 19:39:28\n- 相关文档：|-\n==== 文档开始 ====\n  []\n==== 文档结束 ====\n"},{"role":"user","content":"你好"}],"Tools":[{"Name":"GetCurrentTimestamp","Desc":"get current timestamp in milliseconds","Extra":null},{"Name":"GetRegionCodeByName","Desc":"search region parameter by region name","Extra":null},{"Name":"GetTopicInfoByName","Desc":"search topic info by topic name","Extra":null},{"Name":"SearchLog","Desc":"Search logs based on query parameters","Extra":null},{"Name":"TextToSearchLogQuery","Desc":"get cls SearchLog Query with natual language generated by user","Extra":null},{"Name":"query_prometheus_alerts","Desc":"Query active alerts from Prometheus alerting system. This tool retrieves all currently active/firing alerts including their labels, annotations, state, and values. Use this tool when you need to check what alerts are currently firing, investigate alert conditions, or monitor alert status.","Extra":null},{"Name":"mysql_crud","Desc":"Execute SQL queries against the MySQL database and return results in JSON format. Use this tool when you need to query, insert, update or delete data from the database. The results will be formatted as JSON for easy parsing.","Extra":null},{"Name":"get_current_time","Desc":"Get current system time in multiple formats. Returns the current time in seconds (Unix timestamp), milliseconds, and microseconds. Use this tool when you need to retrieve current system time for logging, timing operations, or timestamping events.","Extra":null},{"Name":"query_internal_docs","Desc":"Use this tool to search internal documentation and knowledge base for relevant information. It performs RAG (Retrieval-Augmented Generation) to find similar documents and extract processing steps. This is useful when you need to understand internal procedures, best practices, or step-by-step guides stored in the company's documentation.","Extra":null}],"ToolChoice":"allowed","Config":{"Model":"deepseek-v3-2-251201","MaxTokens":0,"Temperature":0,"TopP":0,"Stop":null},"Extra":null}
+[view end]:[ChatModel:OpenAI:ChatModel]
+[view end]:[Graph::ReActAgent]
+[view end]:[Lambda::ReActAgent]
+[view end]:[Graph::ChatAgent]
